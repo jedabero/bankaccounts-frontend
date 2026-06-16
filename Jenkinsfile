@@ -16,7 +16,7 @@ pipeline {
 
         stage('Install') {
             steps {
-                sh 'corepack enable'
+                sh 'corepack enable && corepack prepare pnpm@10.13.1 --activate'
                 sh 'pnpm install --frozen-lockfile'
             }
         }

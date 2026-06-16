@@ -64,6 +64,13 @@ Important: Vite embeds `VITE_*` variables into browser JavaScript. Do not put se
 
 ## Local Development
 
+Use Node.js 24 and pnpm 10.13.1. If you use `nvm`:
+
+```bash
+nvm use
+corepack enable && corepack prepare pnpm@10.13.1 --activate
+```
+
 Install dependencies:
 
 ```bash
