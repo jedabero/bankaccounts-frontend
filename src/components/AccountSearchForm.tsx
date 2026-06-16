@@ -47,6 +47,7 @@ export function AccountSearchForm({
             value={accountId}
             onChange={(event) => setAccountId(event.target.value)}
             aria-describedby={error ? errorId : undefined}
+            aria-invalid={Boolean(error)}
             disabled={isSearching}
           />
         </div>

@@ -46,13 +46,17 @@ function normalizeError(response: Response, data: unknown): ApiErrorResponse {
 }
 
 function isApiErrorResponse(data: unknown): data is ApiErrorResponse {
+  if (typeof data !== 'object' || data === null) {
+    return false
+  }
+
+  const possibleError = data as Record<string, unknown>
+
   return (
-    typeof data === 'object' &&
-    data !== null &&
-    'timestamp' in data &&
-    'status' in data &&
-    'error' in data &&
-    'message' in data
+    typeof possibleError.timestamp === 'string' &&
+    typeof possibleError.status === 'number' &&
+    typeof possibleError.error === 'string' &&
+    typeof possibleError.message === 'string'
   )
 }
 

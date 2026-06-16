@@ -56,6 +56,7 @@ export function AccountCreateForm({
           value={ownerName}
           onChange={(event) => setOwnerName(event.target.value)}
           aria-describedby={error ? errorId : undefined}
+          aria-invalid={Boolean(error)}
           disabled={isSubmitting}
         />
       </div>
@@ -71,6 +72,7 @@ export function AccountCreateForm({
           value={initialBalance}
           onChange={(event) => setInitialBalance(event.target.value)}
           aria-describedby={error ? errorId : undefined}
+          aria-invalid={Boolean(error)}
           disabled={isSubmitting}
         />
       </div>

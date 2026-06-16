@@ -9,8 +9,14 @@ export function FeedbackMessage({
   message,
   tone = 'info',
 }: FeedbackMessageProps) {
+  const isError = tone === 'error'
+
   return (
-    <section className={`feedback feedback-${tone}`} aria-live="polite">
+    <section
+      className={`feedback feedback-${tone}`}
+      role={isError ? 'alert' : 'status'}
+      aria-live={isError ? 'assertive' : 'polite'}
+    >
       <strong>{title}</strong>
       <p>{message}</p>
     </section>
