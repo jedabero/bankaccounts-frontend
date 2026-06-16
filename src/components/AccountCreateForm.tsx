@@ -43,12 +43,12 @@ export function AccountCreateForm({
   return (
     <form className="card form-card" onSubmit={handleSubmit} noValidate>
       <div>
-        <p className="eyebrow">Create</p>
-        <h2>Open a bank account</h2>
+        <p className="eyebrow">Nueva cuenta</p>
+        <h2>Crear cuenta bancaria</h2>
       </div>
 
       <div className="field-group">
-        <label htmlFor={ownerNameId}>Owner name</label>
+        <label htmlFor={ownerNameId}>Nombre del titular</label>
         <input
           id={ownerNameId}
           name="ownerName"
@@ -58,11 +58,12 @@ export function AccountCreateForm({
           aria-describedby={error ? errorId : undefined}
           aria-invalid={Boolean(error)}
           disabled={isSubmitting}
+          placeholder="Example: Ada Lovelace"
         />
       </div>
 
       <div className="field-group">
-        <label htmlFor={balanceId}>Initial balance</label>
+        <label htmlFor={balanceId}>Saldo inicial</label>
         <input
           id={balanceId}
           name="initialBalance"
@@ -74,6 +75,7 @@ export function AccountCreateForm({
           aria-describedby={error ? errorId : undefined}
           aria-invalid={Boolean(error)}
           disabled={isSubmitting}
+          placeholder="0.00"
         />
       </div>
 
@@ -84,7 +86,7 @@ export function AccountCreateForm({
       ) : null}
 
       <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Creating account...' : 'Create account'}
+        {isSubmitting ? 'Creando cuenta...' : 'Crear cuenta'}
       </button>
     </form>
   )

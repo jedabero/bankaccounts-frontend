@@ -1,53 +1,53 @@
-# Monitoring Readiness
+# Preparación De Monitoreo
 
-This document records monitoring readiness for the BankAccounts frontend in Unit 3 delivery.
+Este documento registra la preparación de monitoreo del frontend BankAccounts para la entrega de Unidad 3.
 
-## Current Frontend Signals
+## Señales Actuales Del Frontend
 
-The frontend is a static React/Vite application served by nginx in the Docker image.
+El frontend es una aplicación estática React/Vite servida por nginx dentro de la imagen Docker.
 
-Available signal:
+Señal disponible:
 
-- `GET /health`: nginx returns `200 ok` for container and Kubernetes health checks.
+- `GET /health`: nginx retorna `200 ok` para health checks de contenedor y Kubernetes.
 
-Configured consumers:
+Consumidores configurados:
 
-- Docker users can call `http://localhost:<port>/health`.
-- Kubernetes readiness and liveness probes use `/health`.
+- Usuarios de Docker pueden consultar `http://localhost:<port>/health`.
+- Las probes de readiness y liveness de Kubernetes usan `/health`.
 
-## Prometheus Readiness
+## Preparación Para Prometheus
 
-The frontend does not currently expose application metrics directly. For a static frontend, Prometheus metrics should come from the runtime layer.
+El frontend no expone métricas de aplicación directamente. Para un frontend estático, las métricas de Prometheus deben provenir de la capa de ejecución.
 
-Recommended options:
+Opciones recomendadas:
 
-- Ingress controller metrics, if the cluster ingress controller exposes Prometheus metrics.
-- nginx exporter sidecar or DaemonSet for request counts, response codes, latency, and active connections.
-- Blackbox exporter for HTTP availability checks against the frontend URL and `/health`.
-- CI/CD metrics from GitHub Actions or Jenkins for build duration and failure rate.
+- Métricas del ingress controller, si el cluster las expone para Prometheus.
+- nginx exporter como sidecar o DaemonSet para conteo de requests, códigos de respuesta, latencia y conexiones activas.
+- Blackbox exporter para checks HTTP contra la URL del frontend y `/health`.
+- Métricas de CI/CD desde GitHub Actions o Jenkins para duración y tasa de fallos de builds.
 
-Suggested Prometheus targets:
+Targets sugeridos para Prometheus:
 
-- Frontend `/health` endpoint via blackbox exporter.
-- Kubernetes deployment availability metrics.
-- Ingress request metrics, grouped by status code.
-- Container CPU and memory usage from cluster metrics.
+- Endpoint `/health` del frontend mediante blackbox exporter.
+- Métricas de disponibilidad del deployment de Kubernetes.
+- Métricas de requests del ingress agrupadas por código de estado.
+- Uso de CPU y memoria del contenedor desde métricas del cluster.
 
-## Grafana Readiness
+## Preparación Para Grafana
 
-Suggested dashboard panels:
+Paneles sugeridos:
 
-- Frontend availability percentage.
-- HTTP status code distribution.
-- Request rate.
-- Response latency percentiles.
-- Pod readiness and restart count.
-- CPU and memory usage.
-- CI/CD success rate and build duration if pipeline metrics are available.
+- Porcentaje de disponibilidad del frontend.
+- Distribución de códigos HTTP.
+- Tasa de requests.
+- Percentiles de latencia de respuesta.
+- Readiness de pods y contador de reinicios.
+- Uso de CPU y memoria.
+- Tasa de éxito y duración de builds si hay métricas de pipeline disponibles.
 
-## Kubernetes Evidence
+## Evidencia De Kubernetes
 
-The Phase 6 deployment includes probes:
+El deployment de fase 6 incluye probes:
 
 ```yaml
 readinessProbe:
@@ -60,33 +60,33 @@ livenessProbe:
     port: http
 ```
 
-Expected evidence after deployment:
+Evidencia esperada después del despliegue:
 
-- `kubectl get pods -n bankaccounts` showing ready frontend pods.
-- `kubectl describe deployment bankaccounts-frontend -n bankaccounts` showing probe configuration.
-- Screenshot of `/health` returning `ok`.
-- Grafana dashboard screenshot if monitoring stack is available.
+- `kubectl get pods -n bankaccounts` mostrando pods listos.
+- `kubectl describe deployment bankaccounts-frontend -n bankaccounts` mostrando la configuración de probes.
+- Captura de `/health` retornando `ok`.
+- Captura de dashboard de Grafana si existe stack de monitoreo.
 
-## Limitations
+## Limitaciones
 
-- Browser-side performance metrics are not collected yet.
-- No frontend custom metrics endpoint exists.
-- Prometheus/Grafana setup depends on the shared infrastructure owned by the final deployment team.
-- The backend should expose its own operational metrics separately, ideally through Spring Boot Actuator and Micrometer.
+- Aún no se recolectan métricas de rendimiento del navegador.
+- No existe endpoint de métricas custom del frontend.
+- La configuración Prometheus/Grafana depende de infraestructura compartida del equipo final de despliegue.
+- El backend debería exponer sus propias métricas operacionales, idealmente con Spring Boot Actuator y Micrometer.
 
-## Future Enhancements
+## Mejoras Futuras
 
-If deeper frontend monitoring is required, consider:
+Si se requiere monitoreo más profundo del frontend, considerar:
 
-- Web Vitals collection to a backend endpoint or observability platform.
-- nginx Prometheus exporter integration.
-- OpenTelemetry browser instrumentation if an approved collector exists.
-- Synthetic checks for create/search/update/close flows in a non-production environment.
+- Recolección de Web Vitals hacia un backend o plataforma de observabilidad.
+- Integración de nginx Prometheus exporter.
+- Instrumentación OpenTelemetry en navegador si existe un collector aprobado.
+- Checks sintéticos de los flujos crear/consultar/actualizar/cerrar en un ambiente no productivo.
 
-## Delivery Evidence Checklist
+## Lista De Verificación De Evidencia De Entrega
 
-- Health endpoint screenshot.
-- Kubernetes probe configuration screenshot or manifest excerpt.
-- Prometheus target status screenshot if available.
-- Grafana dashboard screenshot if available.
-- Notes explaining monitoring responsibilities split between frontend, backend, and infrastructure.
+- Captura del endpoint de salud.
+- Captura o extracto de configuración de probes de Kubernetes.
+- Captura de estado de targets de Prometheus si está disponible.
+- Captura de dashboard de Grafana si está disponible.
+- Notas explicando responsabilidades de monitoreo entre frontend, backend e infraestructura.

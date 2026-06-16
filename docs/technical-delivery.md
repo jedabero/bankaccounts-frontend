@@ -1,52 +1,52 @@
-# Technical Delivery Document
+# Documento Técnico De Entrega
 
-Project: BankAccounts Frontend
+Proyecto: BankAccounts Frontend
 
-Activity: Fundamentos de DevOps - Unidad 3 - Actividad 1
+Actividad: Fundamentos de DevOps - Unidad 3 - Actividad 1
 
-Frontend repository: `https://github.com/jedabero/bankaccounts-frontend`
+Repositorio frontend: `https://github.com/jedabero/bankaccounts-frontend`
 
-Backend repository: `https://github.com/javel3232/BankAccounts`
+Repositorio backend: `https://github.com/javel3232/BankAccounts`
 
-## 1. Overview
+## 1. Resumen
 
-The frontend is a React, Vite, TypeScript, and pnpm application that consumes the BankAccounts Spring Boot backend. It provides a minimal functional interface for the API operations that exist in the backend:
+El frontend es una aplicación React, Vite, TypeScript y pnpm que consume el backend Spring Boot de BankAccounts. Provee una interfaz funcional mínima para las operaciones de API existentes en el backend:
 
-- Create a bank account.
-- Search a bank account by id.
-- Display account details.
-- Change account status.
-- Close an account.
+- Crear una cuenta bancaria.
+- Consultar una cuenta bancaria por id.
+- Mostrar detalles de una cuenta.
+- Cambiar el estado de una cuenta.
+- Cerrar una cuenta.
 
-The frontend intentionally does not implement account listing because the backend does not expose a list endpoint.
+El frontend no implementa listado de cuentas porque el backend no expone un endpoint de listado.
 
-## 2. Architecture
+## 2. Arquitectura
 
-Main frontend layers:
+Capas principales del frontend:
 
-- `src/domain/account.ts`: API-aligned domain types.
-- `src/lib/config.ts`: frontend configuration for backend base URL.
-- `src/lib/api.ts`: typed API client using `fetch`.
-- `src/components/*`: accessible form and display components.
-- `src/App.tsx`: single-page workflow orchestration.
+- `src/domain/account.ts`: tipos de dominio alineados con la API.
+- `src/lib/config.ts`: configuración del frontend para la URL base del backend.
+- `src/lib/api.ts`: cliente API tipado usando `fetch`.
+- `src/components/*`: formularios y componentes de visualización accesibles.
+- `src/App.tsx`: orquestación del flujo en una pantalla única.
 
-Backend API base path:
+Ruta base de la API del backend:
 
 ```text
 /api/v1/accounts
 ```
 
-Environment variable:
+Variable de entorno:
 
 ```text
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-## 3. CI Flow
+## 3. Flujo CI
 
-GitHub Actions workflow: `.github/workflows/ci.yml`
+Workflow de GitHub Actions: `.github/workflows/ci.yml`
 
-The workflow validates the frontend with:
+El workflow valida el frontend con:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -56,16 +56,16 @@ pnpm build
 docker build --build-arg VITE_API_BASE_URL=http://localhost:8080 -t bankaccounts-frontend:ci .
 ```
 
-Expected evidence:
+Evidencia esperada:
 
-- Screenshot of a successful GitHub Actions run.
-- Screenshot or log section showing lint, audit, build, and Docker build stages.
+- Captura de una ejecución exitosa de GitHub Actions.
+- Captura o sección de logs mostrando las etapas de lint, auditoría, build y Docker build.
 
-## 4. CD Readiness
+## 4. Preparación CD
 
-Jenkins pipeline file: `Jenkinsfile`
+Archivo de pipeline Jenkins: `Jenkinsfile`
 
-The Jenkinsfile defines stages for:
+El Jenkinsfile define etapas para:
 
 - Checkout.
 - Install.
@@ -74,40 +74,40 @@ The Jenkinsfile defines stages for:
 - Docker Build.
 - Delivery Placeholder.
 
-Deployment is intentionally a placeholder until the team provides registry credentials, cluster details, and approved infrastructure targets.
+El despliegue queda intencionalmente como placeholder hasta que el equipo proporcione credenciales de registro, detalles del cluster y destinos de infraestructura aprobados.
 
-Expected evidence:
+Evidencia esperada:
 
-- Screenshot of Jenkins pipeline configuration or run, if available.
-- Notes explaining which credentials and infrastructure values remain external.
+- Captura de configuración o ejecución del pipeline Jenkins, si está disponible.
+- Notas explicando qué credenciales y valores de infraestructura siguen siendo externos.
 
-## 5. Containerization
+## 5. Contenedorización
 
-Container files:
+Archivos de contenedor:
 
 - `Dockerfile`
 - `nginx.conf`
 - `.dockerignore`
 
-The Dockerfile uses a multi-stage build:
+El Dockerfile usa un build multi-stage:
 
-- Node stage builds the Vite static assets.
-- nginx stage serves the generated `dist/` folder.
+- La etapa Node construye los assets estáticos de Vite.
+- La etapa nginx sirve la carpeta generada `dist/`.
 
-The nginx container exposes:
+El contenedor nginx expone:
 
-- `/`: frontend application.
-- `/health`: health endpoint returning `ok`.
+- `/`: aplicación frontend.
+- `/health`: endpoint de salud que retorna `ok`.
 
-Expected evidence:
+Evidencia esperada:
 
-- Docker build log.
-- Screenshot of frontend running from container.
-- Screenshot of `/health` endpoint.
+- Log de Docker build.
+- Captura del frontend ejecutándose desde contenedor.
+- Captura del endpoint `/health`.
 
-## 6. Kubernetes Readiness
+## 6. Preparación Kubernetes
 
-Kubernetes manifests are under `k8s/`:
+Los manifiestos de Kubernetes están en `k8s/`:
 
 - `namespace.yaml`
 - `configmap.yaml`
@@ -115,70 +115,70 @@ Kubernetes manifests are under `k8s/`:
 - `service.yaml`
 - `ingress.yaml`
 
-The deployment includes:
+El deployment incluye:
 
-- Two replicas.
-- Resource requests and limits.
-- Readiness and liveness probes using `/health`.
-- Placeholder image `ghcr.io/jedabero/bankaccounts-frontend:latest`.
+- Dos réplicas.
+- Requests y limits de recursos.
+- Probes de readiness y liveness usando `/health`.
+- Imagen placeholder `ghcr.io/jedabero/bankaccounts-frontend:latest`.
 
-Expected evidence:
+Evidencia esperada:
 
-- `kubectl apply --dry-run=client -f k8s/` output from a reachable cluster context.
-- `kubectl get pods -n bankaccounts` screenshot.
-- `kubectl get svc -n bankaccounts` screenshot.
-- Ingress or service access screenshot if a cluster is available.
+- Salida de `kubectl apply --dry-run=client -f k8s/` desde un contexto de cluster alcanzable.
+- Captura de `kubectl get pods -n bankaccounts`.
+- Captura de `kubectl get svc -n bankaccounts`.
+- Captura de acceso por ingress o service si hay cluster disponible.
 
-## 7. Security Readiness
+## 7. Preparación De Seguridad
 
-Security files:
+Archivos de seguridad:
 
 - `docs/security.md`
 - `sonar-project.properties`
 
-Implemented baseline:
+Base implementada:
 
 - ESLint.
-- TypeScript build.
-- High-severity dependency audit with pnpm.
-- SonarQube/SonarCloud project metadata.
-- Snyk integration plan without committed secrets.
+- Build TypeScript.
+- Auditoría de dependencias de severidad alta con pnpm.
+- Metadatos de proyecto para SonarQube/SonarCloud.
+- Plan de integración Snyk sin secretos guardados.
 
-Expected evidence:
+Evidencia esperada:
 
-- `pnpm audit --audit-level high` output.
-- SonarQube/SonarCloud quality gate screenshot, if configured.
-- Snyk vulnerability summary screenshot, if configured.
+- Salida de `pnpm audit --audit-level high`.
+- Captura del quality gate en SonarQube/SonarCloud, si está configurado.
+- Captura del resumen de vulnerabilidades en Snyk, si está configurado.
 
-## 8. Monitoring Readiness
+## 8. Preparación De Monitoreo
 
-Monitoring file: `docs/monitoring.md`
+Archivo de monitoreo: `docs/monitoring.md`
 
-Implemented readiness:
+Preparación implementada:
 
-- nginx `/health` endpoint.
-- Kubernetes liveness probe.
-- Kubernetes readiness probe.
-- Prometheus/Grafana monitoring strategy for a static frontend.
+- Endpoint nginx `/health`.
+- Probe de liveness en Kubernetes.
+- Probe de readiness en Kubernetes.
+- Estrategia Prometheus/Grafana documentada para un frontend estático.
 
-Recommended monitoring sources:
+Fuentes de monitoreo recomendadas:
 
-- Ingress controller metrics.
+- Métricas del ingress controller.
 - nginx exporter.
-- Blackbox exporter for `/health`.
-- Kubernetes pod metrics.
-- CI/CD build metrics.
+- Blackbox exporter para `/health`.
+- Métricas de pods de Kubernetes.
+- Métricas de builds CI/CD.
 
-Expected evidence:
+Evidencia esperada:
 
-- `/health` endpoint screenshot.
-- Kubernetes probe manifest excerpt.
-- Prometheus target status screenshot, if available.
-- Grafana dashboard screenshot, if available.
+- Captura del endpoint `/health`.
+- Extracto del manifiesto con probes de Kubernetes.
+- Captura de target Prometheus si está disponible.
+- Captura de dashboard Grafana si está disponible.
 
-## 9. Validation Summary
+## 9. Resumen De Validación
 
-Local validation commands:
+Comandos de validación local:
 
 ```bash
 pnpm lint
@@ -186,29 +186,29 @@ pnpm audit --audit-level high
 pnpm build
 ```
 
-Additional validation when tools are available:
+Validaciones adicionales cuando las herramientas estén disponibles:
 
 ```bash
 docker build --build-arg VITE_API_BASE_URL=http://localhost:8080 -t bankaccounts-frontend:local .
 kubectl apply --dry-run=client -f k8s/
 ```
 
-Known environment limitations during local development:
+Limitaciones conocidas del entorno local:
 
-- Docker CLI may not be available in WSL unless Docker Desktop integration is enabled.
-- `kubectl apply --dry-run=client` may still require a reachable cluster context for API discovery.
-- Browser API calls may require backend CORS configuration.
+- Docker CLI puede no estar disponible en WSL si la integración de Docker Desktop no está habilitada.
+- `kubectl apply --dry-run=client` puede requerir un contexto de cluster alcanzable para discovery de API.
+- Las llamadas API desde navegador pueden requerir configuración CORS en el backend.
 
-## 10. Operational Efficiency Reflection
+## 10. Reflexión Sobre Eficiencia Operacional
 
-This solution improves operational efficiency by separating frontend delivery from backend development while keeping the backend API contract explicit. Automated validation through GitHub Actions reduces manual verification effort. The Dockerfile and Kubernetes manifests make runtime expectations repeatable. The security and monitoring documents identify what is already implemented and what depends on shared infrastructure, which reduces ambiguity during handoff to teammates managing Azure resources, Jenkins, SonarQube, Snyk, Prometheus, and Grafana.
+Esta solución mejora la eficiencia operacional al separar la entrega del frontend del desarrollo del backend y mantener explícito el contrato de API. La validación automatizada con GitHub Actions reduce el esfuerzo de verificación manual. El Dockerfile y los manifiestos de Kubernetes hacen repetibles las expectativas de ejecución. Los documentos de seguridad y monitoreo identifican qué ya está implementado y qué depende de infraestructura compartida, reduciendo ambigüedad durante el handoff a compañeros que gestionen Azure, Jenkins, SonarQube, Snyk, Prometheus y Grafana.
 
-## 11. Pending Integration Items
+## 11. Integraciones Pendientes
 
-- Publish Docker image to the approved registry.
-- Replace Kubernetes image placeholder with the published image.
-- Configure real backend URL for target environment.
-- Configure SonarQube or SonarCloud secrets.
-- Configure Snyk token if Snyk is selected.
-- Connect Prometheus/Grafana or equivalent monitoring stack.
-- Capture final screenshots and pipeline evidence.
+- Publicar la imagen Docker en el registro aprobado.
+- Reemplazar el placeholder de imagen en Kubernetes por la imagen publicada.
+- Configurar la URL real del backend para el entorno objetivo.
+- Configurar secretos de SonarQube o SonarCloud.
+- Configurar token de Snyk si se selecciona Snyk.
+- Conectar Prometheus/Grafana o una solución equivalente de monitoreo.
+- Capturar screenshots finales y evidencia de pipelines.

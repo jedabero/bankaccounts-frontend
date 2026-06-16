@@ -1,68 +1,68 @@
-# Quality Baseline
+# Base De Calidad
 
-Phase 4 establishes the current frontend quality baseline for the BankAccounts MVP. No additional dependencies were added in this phase.
+La fase 4 establece la base actual de calidad del MVP frontend de BankAccounts. No se agregaron dependencias adicionales en esta fase.
 
-## Automated Validation
+## Validación Automatizada
 
-Run these commands before each handoff:
+Ejecutar estos comandos antes de cada entrega:
 
 ```bash
 pnpm lint
 pnpm build
 ```
 
-Expected result:
+Resultado esperado:
 
-- ESLint passes without errors.
-- TypeScript compilation passes through `tsc -b`.
-- Vite production build completes successfully.
+- ESLint pasa sin errores.
+- TypeScript compila mediante `tsc -b`.
+- El build de producción de Vite termina correctamente.
 
-## Accessibility Checks
+## Verificaciones De Accesibilidad
 
-Implemented baseline:
+Base implementada:
 
-- Every form control has a visible label.
-- Invalid form input sets `aria-invalid`.
-- Form validation errors use `role="alert"`.
-- API success messages use `role="status"`.
-- API error messages use `role="alert"` and assertive live-region behavior.
-- Buttons are disabled while their matching request is pending.
-- Closed accounts disable unsupported status and close actions.
-- The selected account detail region has an accessible heading.
+- Cada control de formulario tiene una etiqueta visible.
+- Los campos inválidos usan `aria-invalid`.
+- Los errores de validación usan `role="alert"`.
+- Los mensajes de éxito de API usan `role="status"`.
+- Los errores de API usan `role="alert"` y región viva asertiva.
+- Los botones se deshabilitan mientras su operación está pendiente.
+- Las cuentas cerradas deshabilitan acciones no soportadas.
+- La región de detalle de cuenta seleccionada tiene encabezado accesible.
 
-Manual checks still recommended:
+Verificaciones manuales recomendadas:
 
-- Navigate all forms and actions with keyboard only.
-- Confirm focus outlines are visible in light and dark modes.
-- Confirm color contrast for status badges and error text.
-- Confirm screen reader announcement of form and API errors.
+- Navegar todos los formularios y acciones usando solo teclado.
+- Confirmar que los outlines de foco sean visibles en modo claro y oscuro.
+- Confirmar contraste de color en badges de estado y texto de error.
+- Confirmar que lectores de pantalla anuncien errores de formulario y API.
 
-## Functional Smoke Test
+## Prueba Funcional Rápida
 
-With the backend running at `http://localhost:8080`, verify:
+Con el backend ejecutándose en `http://localhost:8080`, verificar:
 
-1. Create account with a non-blank owner name and initial balance `>= 0`.
-2. Search for the created account by id.
-3. Update status between `ACTIVE` and `INACTIVE`.
-4. Close the account.
-5. Confirm closed account actions are disabled in the UI.
-6. Search for a missing id and confirm the backend error is shown.
+1. Crear cuenta con nombre de titular no vacío y saldo inicial `>= 0`.
+2. Consultar la cuenta creada por id.
+3. Cambiar estado entre `ACTIVE` e `INACTIVE`.
+4. Cerrar la cuenta.
+5. Confirmar que las acciones de cuenta cerrada quedan deshabilitadas en la UI.
+6. Consultar un id inexistente y confirmar que se muestra el error del backend.
 
-## Known Quality Gaps
+## Brechas De Calidad Conocidas
 
-- No automated component tests yet.
-- No API-client unit tests yet.
-- No end-to-end tests yet.
-- Browser CORS behavior depends on backend or infrastructure configuration.
-- Security, monitoring, Docker, CI/CD, and Kubernetes readiness are planned for later phases.
+- Aún no hay pruebas automatizadas de componentes.
+- Aún no hay pruebas unitarias del cliente API.
+- Aún no hay pruebas end-to-end.
+- El comportamiento de CORS en navegador depende del backend o de la infraestructura.
+- Seguridad, monitoreo, Docker, CI/CD y Kubernetes se preparan con artefactos dedicados.
 
-## Test Dependencies Deferred
+## Dependencias De Prueba Diferidas
 
-The following dependencies may be useful later, but were not added in Phase 4:
+Estas dependencias pueden ser útiles más adelante, pero no fueron agregadas en la fase 4:
 
 - `vitest`
 - `@testing-library/react`
 - `@testing-library/jest-dom`
 - `jsdom`
 
-Justification for deferral: the current academic MVP can validate baseline quality with lint, TypeScript build, and documented manual smoke tests. Automated tests can be added later if required by delivery scope.
+Justificación: el MVP académico actual puede validar su base de calidad con lint, build de TypeScript y pruebas manuales documentadas. Las pruebas automatizadas pueden agregarse después si el alcance de entrega lo exige.

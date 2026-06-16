@@ -1,22 +1,22 @@
-# Security Readiness
+# Preparación De Seguridad
 
-This document records the security analysis readiness for the BankAccounts frontend in Unit 3 delivery.
+Este documento registra la preparación de análisis de seguridad del frontend BankAccounts para la entrega de Unidad 3.
 
-## Current Security Baseline
+## Base De Seguridad Actual
 
-Implemented checks:
+Verificaciones implementadas:
 
-- TypeScript compilation through `pnpm build`.
-- ESLint validation through `pnpm lint`.
-- Dependency vulnerability audit through `pnpm audit --audit-level high`.
-- Docker build validation in CI.
-- Static frontend served by nginx with no embedded credentials.
+- Compilación TypeScript mediante `pnpm build`.
+- Validación ESLint mediante `pnpm lint`.
+- Auditoría de vulnerabilidades de dependencias mediante `pnpm audit --audit-level high`.
+- Validación de build Docker en CI.
+- Frontend estático servido por nginx sin credenciales embebidas.
 
-No secrets are committed. Environment-specific values such as API URLs, registry credentials, SonarQube tokens, and Snyk tokens must be configured in CI/CD secret stores.
+No se guardan secretos en el repositorio. Valores específicos del entorno, como URLs de API, credenciales de registro, tokens de SonarQube y tokens de Snyk, deben configurarse en los almacenes de secretos del CI/CD.
 
 ## GitHub Actions
 
-The CI workflow runs:
+El workflow de CI ejecuta:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -26,18 +26,18 @@ pnpm build
 docker build --build-arg VITE_API_BASE_URL=http://localhost:8080 -t bankaccounts-frontend:ci .
 ```
 
-The audit step fails the workflow for high severity vulnerabilities or above.
+La auditoría falla el workflow si encuentra vulnerabilidades de severidad alta o superior.
 
-## SonarQube Readiness
+## Preparación Para SonarQube
 
-The repository includes `sonar-project.properties` with project metadata and source paths.
+El repositorio incluye `sonar-project.properties` con metadatos del proyecto y rutas de código fuente.
 
-Required CI/CD variables when SonarQube or SonarCloud is approved:
+Variables requeridas en CI/CD cuando SonarQube o SonarCloud sea aprobado:
 
 - `SONAR_HOST_URL`
 - `SONAR_TOKEN`
 
-Example future scanner command:
+Comando futuro de ejemplo:
 
 ```bash
 sonar-scanner \
@@ -45,44 +45,44 @@ sonar-scanner \
   -Dsonar.token="$SONAR_TOKEN"
 ```
 
-Expected evidence:
+Evidencia esperada:
 
-- Screenshot of the SonarQube/SonarCloud project overview.
-- Quality gate result.
-- Issues summary.
-- Technical debt or maintainability rating.
+- Captura del resumen del proyecto en SonarQube/SonarCloud.
+- Resultado del quality gate.
+- Resumen de issues.
+- Rating de deuda técnica o mantenibilidad.
 
-## Snyk Readiness
+## Preparación Para Snyk
 
-Snyk integration requires a secret token and an approved organization/project setup. Do not commit the token.
+La integración con Snyk requiere un token secreto y una organización/proyecto aprobado. No se debe guardar el token en el repositorio.
 
-Required CI/CD variable when Snyk is approved:
+Variable requerida en CI/CD cuando Snyk sea aprobado:
 
 - `SNYK_TOKEN`
 
-Example future commands:
+Comandos futuros de ejemplo:
 
 ```bash
 snyk test --severity-threshold=high
 snyk monitor
 ```
 
-Expected evidence:
+Evidencia esperada:
 
-- Snyk project overview screenshot.
-- Vulnerability summary.
-- Remediation notes for any findings.
+- Captura del resumen del proyecto en Snyk.
+- Resumen de vulnerabilidades.
+- Notas de remediación para hallazgos.
 
-## Frontend-Specific Security Notes
+## Notas De Seguridad Específicas Del Frontend
 
-- `VITE_API_BASE_URL` is public because Vite embeds it in browser JavaScript.
-- Do not store credentials, database URLs, tokens, or private infrastructure values in Vite environment variables.
-- Runtime backend access control must be enforced by the backend and infrastructure, not by the frontend.
-- Browser CORS policy must be configured intentionally in backend or ingress infrastructure.
+- `VITE_API_BASE_URL` es público porque Vite lo inserta en JavaScript del navegador.
+- No guardar credenciales, URLs de base de datos, tokens ni valores privados de infraestructura en variables de entorno de Vite.
+- El control de acceso en runtime debe aplicarse en backend e infraestructura, no en el frontend.
+- La política CORS debe configurarse intencionalmente en backend o ingress.
 
-## Delivery Evidence Checklist
+## Lista De Verificación De Evidencia De Entrega
 
-- CI workflow run showing lint, audit, build, and Docker build validation.
-- SonarQube/SonarCloud quality gate evidence if available.
-- Snyk vulnerability evidence if available.
-- Notes explaining any deferred security integration due to missing credentials or shared infrastructure ownership.
+- Ejecución de CI mostrando lint, auditoría, build y validación Docker.
+- Evidencia de quality gate en SonarQube/SonarCloud si está disponible.
+- Evidencia de vulnerabilidades en Snyk si está disponible.
+- Notas que expliquen integraciones de seguridad diferidas por falta de credenciales o por depender de infraestructura compartida.

@@ -95,45 +95,51 @@ function App() {
 
   return (
     <main className="app-shell">
-      <header className="hero-panel">
-        <div>
-          <p className="eyebrow">Fundamentos de DevOps U3A1</p>
-          <h1>BankAccounts frontend MVP</h1>
-          <p className="hero-copy">
-            Create, search, update, and close bank accounts through the verified
-            Spring Boot API.
-          </p>
+      <nav className="topbar" aria-label="Application">
+        <div className="brand-lockup">
+          <span className="brand-orb" aria-hidden="true">B</span>
+          <span>BankAccounts</span>
         </div>
-        <div className="api-pill">API: /api/v1/accounts</div>
-      </header>
-
-      {feedback ? (
-        <FeedbackMessage
-          title={feedback.title}
-          message={feedback.message}
-          tone={feedback.tone}
-        />
-      ) : null}
+      </nav>
 
       <section className="workspace-grid" aria-label="Account workflows">
-        <div className="form-stack">
+        <div className="create-column">
+          <div className="section-label">Operaciones</div>
           <AccountCreateForm
             isSubmitting={pendingAction === 'create'}
             onCreateAccount={handleCreateAccount}
           />
+        </div>
+
+        <div className="search-column">
+          <div className="section-label">Consulta</div>
           <AccountSearchForm
             isSearching={pendingAction === 'search'}
             onSearchAccount={handleSearchAccount}
           />
+          {feedback ? (
+            <FeedbackMessage
+              title={feedback.title}
+              message={feedback.message}
+              tone={feedback.tone}
+            />
+          ) : (
+            <section className="feedback-placeholder" aria-hidden="true">
+              <span>Los resultados de las operaciones apareceran aqui.</span>
+            </section>
+          )}
         </div>
 
-        <AccountDetails
-          account={selectedAccount}
-          isUpdatingStatus={pendingAction === 'status'}
-          isClosingAccount={pendingAction === 'close'}
-          onUpdateStatus={handleUpdateStatus}
-          onCloseAccount={handleCloseAccount}
-        />
+        <div className="detail-column selected-account-section">
+          <div className="section-label">Cuenta seleccionada</div>
+          <AccountDetails
+            account={selectedAccount}
+            isUpdatingStatus={pendingAction === 'status'}
+            isClosingAccount={pendingAction === 'close'}
+            onUpdateStatus={handleUpdateStatus}
+            onCloseAccount={handleCloseAccount}
+          />
+        </div>
       </section>
     </main>
   )

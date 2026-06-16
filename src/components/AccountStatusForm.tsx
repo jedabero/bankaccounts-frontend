@@ -23,7 +23,7 @@ export function AccountStatusForm({
   return (
     <form className="status-form" onSubmit={handleSubmit}>
       <div className="field-group compact-field">
-        <label htmlFor={statusId}>Change status</label>
+        <label htmlFor={statusId}>Cambiar estado</label>
         <select
           id={statusId}
           value={selectedStatus}
@@ -44,7 +44,7 @@ export function AccountStatusForm({
           isSubmitting || currentStatus === 'CLOSED' || selectedStatus === currentStatus
         }
       >
-        {isSubmitting ? 'Updating...' : 'Update status'}
+        {isSubmitting ? 'Actualizando...' : 'Actualizar estado'}
       </button>
     </form>
   )

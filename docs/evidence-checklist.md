@@ -1,82 +1,82 @@
-# Delivery Evidence Checklist
+# Lista De Verificación De Evidencias De Entrega
 
-Use this checklist to prepare the final Unit 3 delivery package.
+Usa este checklist para preparar el paquete final de entrega de Unidad 3.
 
-## Repository Evidence
+## Evidencia Del Repositorio
 
-- [ ] Public frontend repository URL: `https://github.com/jedabero/bankaccounts-frontend`
-- [ ] Source code visible in repository.
-- [ ] README visible at repository root.
-- [ ] CI workflow visible at `.github/workflows/ci.yml`.
-- [ ] Jenkinsfile visible at repository root.
-- [ ] Dockerfile and nginx config visible at repository root.
-- [ ] Kubernetes manifests visible under `k8s/`.
+- [ ] URL pública del repositorio frontend: `https://github.com/jedabero/bankaccounts-frontend`
+- [ ] Código fuente visible en el repositorio.
+- [ ] README visible en la raíz del repositorio.
+- [ ] Workflow CI visible en `.github/workflows/ci.yml`.
+- [ ] Jenkinsfile visible en la raíz del repositorio.
+- [ ] Dockerfile y configuración nginx visibles en la raíz del repositorio.
+- [ ] Manifiestos Kubernetes visibles en `k8s/`.
 
-## Local Application Evidence
+## Evidencia De Aplicación Local
 
-- [ ] Screenshot of frontend home screen.
-- [ ] Screenshot of create account flow.
-- [ ] Screenshot of search by id flow.
-- [ ] Screenshot of account detail view.
-- [ ] Screenshot of status update flow.
-- [ ] Screenshot of close account flow.
-- [ ] Screenshot of backend error handling, such as missing account id.
+- [ ] Captura de la pantalla principal del frontend.
+- [ ] Captura del flujo de creación de cuenta.
+- [ ] Captura del flujo de consulta por id.
+- [ ] Captura de la vista de detalle de cuenta.
+- [ ] Captura del flujo de actualización de estado.
+- [ ] Captura del flujo de cierre de cuenta.
+- [ ] Captura de manejo de error del backend, por ejemplo cuenta inexistente.
 
-## Backend Integration Evidence
+## Evidencia De Integración Con Backend
 
-- [ ] Backend running at `http://localhost:8080`.
-- [ ] Swagger UI screenshot: `http://localhost:8080/swagger-ui.html`.
-- [ ] OpenAPI JSON available: `http://localhost:8080/api-docs`.
-- [ ] Frontend using `VITE_API_BASE_URL=http://localhost:8080`.
+- [ ] Backend ejecutándose en `http://localhost:8080`.
+- [ ] Captura de Swagger UI: `http://localhost:8080/swagger-ui.html`.
+- [ ] OpenAPI JSON disponible: `http://localhost:8080/api-docs`.
+- [ ] Frontend usando `VITE_API_BASE_URL=http://localhost:8080`.
 
-## Validation Evidence
+## Evidencia De Validación
 
-- [ ] `pnpm lint` output.
-- [ ] `pnpm audit --audit-level high` output.
-- [ ] `pnpm build` output.
-- [ ] Docker build output, if Docker is available.
-- [ ] Kubernetes dry-run output, if a reachable cluster context is available.
+- [ ] Salida de `pnpm lint`.
+- [ ] Salida de `pnpm audit --audit-level high`.
+- [ ] Salida de `pnpm build`.
+- [ ] Salida de Docker build, si Docker está disponible.
+- [ ] Salida de dry-run de Kubernetes, si hay un contexto de cluster alcanzable.
 
-## CI/CD Evidence
+## Evidencia CI/CD
 
-- [ ] GitHub Actions workflow run screenshot.
-- [ ] GitHub Actions lint step evidence.
-- [ ] GitHub Actions audit step evidence.
-- [ ] GitHub Actions build step evidence.
-- [ ] GitHub Actions Docker build step evidence.
-- [ ] Jenkins pipeline screenshot or configuration evidence, if Jenkins is available.
-- [ ] Notes for any pipeline stages deferred due to missing credentials or infrastructure.
+- [ ] Captura de ejecución del workflow de GitHub Actions.
+- [ ] Evidencia del paso de lint en GitHub Actions.
+- [ ] Evidencia del paso de auditoría en GitHub Actions.
+- [ ] Evidencia del paso de build en GitHub Actions.
+- [ ] Evidencia del paso de Docker build en GitHub Actions.
+- [ ] Captura de pipeline Jenkins o evidencia de configuración, si Jenkins está disponible.
+- [ ] Notas para etapas de pipeline diferidas por falta de credenciales o infraestructura.
 
-## Security Evidence
+## Evidencia De Seguridad
 
-- [ ] `pnpm audit --audit-level high` result.
-- [ ] SonarQube or SonarCloud project screenshot, if configured.
-- [ ] SonarQube or SonarCloud quality gate screenshot, if configured.
-- [ ] Snyk project screenshot, if configured.
-- [ ] Explanation of deferred SonarQube or Snyk integration if credentials are unavailable.
+- [ ] Resultado de `pnpm audit --audit-level high`.
+- [ ] Captura del proyecto en SonarQube o SonarCloud, si está configurado.
+- [ ] Captura del quality gate en SonarQube o SonarCloud, si está configurado.
+- [ ] Captura del proyecto en Snyk, si está configurado.
+- [ ] Explicación de integración diferida de SonarQube o Snyk si no hay credenciales disponibles.
 
-## Monitoring Evidence
+## Evidencia De Monitoreo
 
-- [ ] `/health` endpoint screenshot.
-- [ ] Kubernetes readiness/liveness probe manifest screenshot or excerpt.
-- [ ] Prometheus target status screenshot, if available.
-- [ ] Grafana dashboard screenshot, if available.
-- [ ] Explanation of monitoring responsibilities between frontend, backend, and infrastructure.
+- [ ] Captura del endpoint `/health`.
+- [ ] Captura o extracto del manifiesto con probes readiness/liveness de Kubernetes.
+- [ ] Captura de estado de targets en Prometheus, si está disponible.
+- [ ] Captura de dashboard Grafana, si está disponible.
+- [ ] Explicación de responsabilidades de monitoreo entre frontend, backend e infraestructura.
 
-## Kubernetes Evidence
+## Evidencia Kubernetes
 
-- [ ] `kubectl get namespace bankaccounts` output, if cluster is available.
-- [ ] `kubectl get pods -n bankaccounts` output, if cluster is available.
-- [ ] `kubectl get svc -n bankaccounts` output, if cluster is available.
-- [ ] Ingress or service access evidence, if cluster is available.
-- [ ] Notes for image registry, backend URL, and ingress host replacements.
+- [ ] Salida de `kubectl get namespace bankaccounts`, si hay cluster disponible.
+- [ ] Salida de `kubectl get pods -n bankaccounts`, si hay cluster disponible.
+- [ ] Salida de `kubectl get svc -n bankaccounts`, si hay cluster disponible.
+- [ ] Evidencia de acceso por ingress o service, si hay cluster disponible.
+- [ ] Notas sobre reemplazo de registro de imagen, URL del backend y host de ingress.
 
-## Technical Document Evidence
+## Evidencia Del Documento Técnico
 
-- [ ] `docs/technical-delivery.md` included.
-- [ ] CI/CD flow explained.
-- [ ] Tools used explained.
-- [ ] Security readiness explained.
-- [ ] Monitoring readiness explained.
-- [ ] Operational efficiency reflection included.
-- [ ] Pending integration items documented.
+- [ ] `docs/technical-delivery.md` incluido.
+- [ ] Flujo CI/CD explicado.
+- [ ] Herramientas usadas explicadas.
+- [ ] Preparación de seguridad explicada.
+- [ ] Preparación de monitoreo explicada.
+- [ ] Reflexión de eficiencia operacional incluida.
+- [ ] Integraciones pendientes documentadas.

@@ -1,89 +1,89 @@
 # BankAccounts Frontend
 
-React, Vite, TypeScript, and pnpm frontend for the BankAccounts Spring Boot API.
+Frontend en React, Vite, TypeScript y pnpm para la API Spring Boot de BankAccounts.
 
-Repository: `https://github.com/jedabero/bankaccounts-frontend`
+Repositorio: `https://github.com/jedabero/bankaccounts-frontend`
 
-Backend reference: `https://github.com/javel3232/BankAccounts`
+Backend de referencia: `https://github.com/javel3232/BankAccounts`
 
-## Purpose
+## Propósito
 
-This project was created for "Fundamentos de DevOps - Unidad 3 - Actividad 1". It provides a minimal frontend MVP and DevOps delivery artifacts for CI/CD, containerization, Kubernetes readiness, security readiness, monitoring readiness, and technical evidence documentation.
+Este proyecto fue creado para "Fundamentos de DevOps - Unidad 3 - Actividad 1". Incluye un MVP funcional de frontend y artefactos de entrega DevOps para CI/CD, contenedorización, preparación para Kubernetes, preparación de seguridad, preparación de monitoreo y documentación de evidencia técnica.
 
-## Features
+## Funcionalidades
 
-- Create a bank account.
-- Search an account by id.
-- Display account details.
-- Change account status.
-- Close an account.
-- Show loading, success, empty, and error states.
-- Validate required owner name, numeric account id, and non-negative initial balance.
+- Crear una cuenta bancaria.
+- Consultar una cuenta por id.
+- Mostrar el detalle de una cuenta.
+- Cambiar el estado de una cuenta.
+- Cerrar una cuenta.
+- Mostrar estados de carga, éxito, vacío y error.
+- Validar nombre del titular requerido, id numérico y saldo inicial no negativo.
 
-The app does not include a list/table page because the backend does not expose a list endpoint.
+La aplicación no incluye una página de listado/tabla de todas las cuentas porque el backend no expone un endpoint de listado.
 
-## Backend Dependency
+## Dependencia Del Backend
 
-The frontend consumes the BankAccounts backend at:
+El frontend consume el backend BankAccounts en:
 
 ```text
 http://localhost:8080/api/v1/accounts
 ```
 
-Verified backend endpoints:
+Endpoints verificados del backend:
 
-| Method | Path | Purpose |
+| Método | Ruta | Propósito |
 | --- | --- | --- |
-| `POST` | `/api/v1/accounts` | Create account. |
-| `GET` | `/api/v1/accounts/{id}` | Search account by id. |
-| `PATCH` | `/api/v1/accounts/{id}/status` | Update account status. |
-| `DELETE` | `/api/v1/accounts/{id}` | Close account. |
+| `POST` | `/api/v1/accounts` | Crear cuenta. |
+| `GET` | `/api/v1/accounts/{id}` | Consultar cuenta por id. |
+| `PATCH` | `/api/v1/accounts/{id}/status` | Actualizar estado de cuenta. |
+| `DELETE` | `/api/v1/accounts/{id}` | Cerrar cuenta. |
 
-Account status values:
+Valores de estado de cuenta:
 
 ```text
 ACTIVE, INACTIVE, CLOSED
 ```
 
-Backend documentation when running:
+Documentación del backend cuando está en ejecución:
 
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - OpenAPI JSON: `http://localhost:8080/api-docs`
 
-## Environment Variables
+## Variables De Entorno
 
-Create a local `.env` file if a different backend URL is needed:
+Crea un archivo local `.env` si necesitas usar una URL diferente para el backend:
 
 ```bash
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-The app defaults to `http://localhost:8080` when `VITE_API_BASE_URL` is not set.
+La aplicación usa `http://localhost:8080` por defecto cuando `VITE_API_BASE_URL` no está definida.
 
-Important: Vite embeds `VITE_*` variables into browser JavaScript. Do not put secrets in frontend environment variables.
+Importante: Vite inserta las variables `VITE_*` en el JavaScript del navegador. No pongas secretos en variables de entorno del frontend.
 
-## Local Development
+## Desarrollo Local
 
-Use Node.js 24 and pnpm 10.13.1. If you use `nvm`:
+Usa Node.js 24 y pnpm 10.13.1. Si usas `nvm`:
 
 ```bash
 nvm use
 corepack enable && corepack prepare pnpm@10.13.1 --activate
 ```
 
-Install dependencies:
+Instalar dependencias:
 
 ```bash
 pnpm install
 ```
 
-Run the frontend:
+Ejecutar el frontend:
 
 ```bash
 pnpm dev
 ```
 
-Run validation:
+Ejecutar validación:
 
 ```bash
 pnpm lint
@@ -91,32 +91,32 @@ pnpm audit --audit-level high
 pnpm build
 ```
 
-Preview the production build:
+Previsualizar el build de producción:
 
 ```bash
 pnpm preview
 ```
 
-## Running With The Backend
+## Ejecución Con El Backend
 
-From the backend repository, start PostgreSQL and the Spring Boot app according to the backend README:
+Desde el repositorio del backend, inicia PostgreSQL y la aplicación Spring Boot según el README del backend:
 
 ```bash
 docker compose up -d
 ./gradlew bootRun
 ```
 
-Then run this frontend:
+Luego ejecuta este frontend:
 
 ```bash
 pnpm dev
 ```
 
-If browser requests are blocked by CORS, configure CORS in the backend or deployment infrastructure. The frontend does not bypass backend security policy.
+Si el navegador bloquea las peticiones por CORS, configura CORS en el backend o en la infraestructura de despliegue. El frontend no debe saltarse la política de seguridad del backend.
 
 ## Docker
 
-Build the static frontend image:
+Construir la imagen estática del frontend:
 
 ```bash
 docker build \
@@ -124,45 +124,45 @@ docker build \
   -t bankaccounts-frontend:local .
 ```
 
-Run the image:
+Ejecutar la imagen:
 
 ```bash
 docker run --rm -p 8081:80 bankaccounts-frontend:local
 ```
 
-Health endpoint:
+Endpoint de salud:
 
 ```text
 http://localhost:8081/health
 ```
 
-## Full-Stack Docker Compose Testing
+## Pruebas Full-Stack Con Docker Compose
 
-Use the workspace-level `../docker-compose.yml` to run PostgreSQL, the Spring Boot backend, and the frontend together for local integration testing:
+Usa el archivo `../docker-compose.yml` del workspace para ejecutar PostgreSQL, el backend Spring Boot y el frontend juntos para pruebas locales de integración:
 
 ```bash
 cd ~/projects/fdevops
 docker compose up --build
 ```
 
-Services:
+Servicios:
 
 - Frontend: `http://localhost:8081`
-- Frontend health: `http://localhost:8081/health`
-- Backend API through frontend proxy: `http://localhost:8081/api/v1/accounts`
-- Backend direct access: `http://localhost:8080`
-- PostgreSQL host port: `localhost:5433`
+- Salud del frontend: `http://localhost:8081/health`
+- API del backend por proxy del frontend: `http://localhost:8081/api/v1/accounts`
+- Acceso directo al backend: `http://localhost:8080`
+- Puerto de PostgreSQL en el host: `localhost:5433`
 
-The Compose-specific frontend build uses `nginx.compose.conf` and builds Vite with an empty `VITE_API_BASE_URL`, so browser API calls use same-origin `/api/v1/accounts` and nginx proxies them to the backend container. This avoids local browser CORS issues during Docker-based testing.
+La construcción específica para Compose usa `nginx.compose.conf` y compila Vite con `VITE_API_BASE_URL` vacío. Así las llamadas del navegador usan `/api/v1/accounts` con el mismo origen, y nginx las redirige al contenedor del backend. Esto evita problemas de CORS durante pruebas con Docker.
 
-Stop the stack:
+Detener el stack:
 
 ```bash
 cd ~/projects/fdevops
 docker compose down
 ```
 
-Remove the PostgreSQL test volume:
+Eliminar el volumen de prueba de PostgreSQL:
 
 ```bash
 cd ~/projects/fdevops
@@ -171,24 +171,24 @@ docker compose down -v
 
 ## CI/CD
 
-GitHub Actions workflow:
+Workflow de GitHub Actions:
 
 - `.github/workflows/ci.yml`
-- Installs dependencies with pnpm.
-- Runs lint.
-- Runs high-severity dependency audit.
-- Builds the frontend.
-- Validates Docker image build.
+- Instala dependencias con pnpm.
+- Ejecuta lint.
+- Ejecuta auditoría de dependencias para severidad alta.
+- Construye el frontend.
+- Valida la construcción de la imagen Docker.
 
-Jenkins pipeline:
+Pipeline de Jenkins:
 
 - `Jenkinsfile`
-- Mirrors install, lint, build, and Docker build stages.
-- Leaves deployment, scans, and rollout as placeholders until credentials and infrastructure details are approved.
+- Replica las etapas de instalación, lint, build y construcción Docker.
+- Deja despliegue, escaneos y rollout como placeholders hasta aprobar credenciales y detalles de infraestructura.
 
 ## Kubernetes
 
-Kubernetes readiness files are under `k8s/`:
+Los archivos de preparación para Kubernetes están en `k8s/`:
 
 - `namespace.yaml`
 - `configmap.yaml`
@@ -197,38 +197,38 @@ Kubernetes readiness files are under `k8s/`:
 - `ingress.yaml`
 - `README.md`
 
-Validate when a reachable Kubernetes context is configured:
+Validar cuando exista un contexto de Kubernetes alcanzable:
 
 ```bash
 kubectl apply --dry-run=client -f k8s/
 ```
 
-## Security And Monitoring
+## Seguridad Y Monitoreo
 
-Security readiness:
+Preparación de seguridad:
 
 - `docs/security.md`
 - `sonar-project.properties`
 - `pnpm audit --audit-level high`
-- SonarQube/SonarCloud readiness documented without committing secrets.
-- Snyk readiness documented without committing secrets.
+- Preparación para SonarQube/SonarCloud documentada sin guardar secretos.
+- Preparación para Snyk documentada sin guardar secretos.
 
-Monitoring readiness:
+Preparación de monitoreo:
 
 - `docs/monitoring.md`
-- nginx `/health` endpoint.
-- Kubernetes liveness/readiness probes.
-- Prometheus/Grafana evidence strategy documented for static frontend deployment.
+- Endpoint nginx `/health`.
+- Probes de Kubernetes para readiness/liveness.
+- Estrategia de evidencia Prometheus/Grafana documentada para un frontend estático.
 
-## Documentation
+## Documentación
 
-- `docs/frontend-architecture.md`: backend contract and frontend architecture.
-- `docs/quality-baseline.md`: lint/build/accessibility/smoke-test baseline.
-- `docs/security.md`: security readiness and evidence plan.
-- `docs/monitoring.md`: monitoring readiness and evidence plan.
-- `docs/technical-delivery.md`: Unit 3 technical delivery summary.
-- `docs/evidence-checklist.md`: final evidence checklist.
+- `docs/frontend-architecture.md`: contrato del backend y arquitectura del frontend.
+- `docs/quality-baseline.md`: base de calidad con lint, build, accesibilidad y prueba manual.
+- `docs/security.md`: preparación de seguridad y plan de evidencia.
+- `docs/monitoring.md`: preparación de monitoreo y plan de evidencia.
+- `docs/technical-delivery.md`: resumen técnico de entrega para Unidad 3.
+- `docs/evidence-checklist.md`: checklist final de evidencias.
 
-## Operational Efficiency Reflection
+## Reflexión Sobre Eficiencia Operacional
 
-The solution separates the frontend from the backend, keeps the API contract explicit, and automates repeatable checks through CI. Container and Kubernetes artifacts make deployment steps reproducible, while security and monitoring documents clarify which evidence can be generated by the frontend and which items depend on shared infrastructure. This reduces manual handoff risk and makes later Azure, Jenkins, SonarQube, Snyk, Prometheus, and Grafana integration more predictable.
+La solución separa el frontend del backend, mantiene explícito el contrato de API y automatiza verificaciones repetibles mediante CI. Los artefactos de Docker y Kubernetes hacen reproducibles los pasos de despliegue, mientras que los documentos de seguridad y monitoreo aclaran qué evidencia puede generarse desde el frontend y qué depende de infraestructura compartida. Esto reduce el riesgo de handoff manual y hace más predecible la integración posterior con Azure, Jenkins, SonarQube, Snyk, Prometheus y Grafana.

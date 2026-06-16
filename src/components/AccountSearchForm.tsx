@@ -31,13 +31,13 @@ export function AccountSearchForm({
   return (
     <form className="card form-card" onSubmit={handleSubmit} noValidate>
       <div>
-        <p className="eyebrow">Search</p>
-        <h2>Find account by id</h2>
+        <p className="eyebrow">Consulta</p>
+        <h2>Buscar por id</h2>
       </div>
 
       <div className="inline-form-row">
         <div className="field-group">
-          <label htmlFor={accountIdInputId}>Account id</label>
+          <label htmlFor={accountIdInputId}>Id de cuenta</label>
           <input
             id={accountIdInputId}
             name="accountId"
@@ -49,11 +49,12 @@ export function AccountSearchForm({
             aria-describedby={error ? errorId : undefined}
             aria-invalid={Boolean(error)}
             disabled={isSearching}
+            placeholder="1"
           />
         </div>
 
         <button type="submit" disabled={isSearching}>
-          {isSearching ? 'Searching...' : 'Search'}
+          {isSearching ? 'Buscando...' : 'Buscar'}
         </button>
       </div>
 

@@ -29,9 +29,9 @@ export function AccountDetails({
   if (!account) {
     return (
       <section className="card empty-state">
-        <p className="eyebrow">Account detail</p>
-        <h2>No account selected</h2>
-        <p>Create an account or search by id to see account details here.</p>
+        <p className="eyebrow">Sin cuenta activa</p>
+        <h2>Elige una cuenta para ver el detalle</h2>
+        <p>Crea una cuenta o consulta un id existente para ver saldo, numero y estado.</p>
       </section>
     )
   }
@@ -42,7 +42,7 @@ export function AccountDetails({
     <section className="card account-detail" aria-labelledby="account-detail-title">
       <div className="detail-heading">
         <div>
-          <p className="eyebrow">Account #{account.id}</p>
+          <p className="eyebrow">Cuenta id {account.id}</p>
           <h2 id="account-detail-title">{account.ownerName}</h2>
         </div>
         <span className={`status-badge status-${account.status.toLowerCase()}`}>
@@ -52,19 +52,19 @@ export function AccountDetails({
 
       <dl className="detail-grid">
         <div>
-          <dt>Account number</dt>
+          <dt>Numero de cuenta</dt>
           <dd>{account.accountNumber}</dd>
         </div>
         <div>
-          <dt>Balance</dt>
+          <dt>Saldo</dt>
           <dd>{currencyFormatter.format(account.balance)}</dd>
         </div>
         <div>
-          <dt>Created</dt>
+          <dt>Creada</dt>
           <dd>{formatDate(account.createdAt)}</dd>
         </div>
         <div>
-          <dt>Updated</dt>
+          <dt>Actualizada</dt>
           <dd>{formatDate(account.updatedAt)}</dd>
         </div>
       </dl>
@@ -82,7 +82,7 @@ export function AccountDetails({
           disabled={isClosingAccount || isClosed}
           onClick={onCloseAccount}
         >
-          {isClosingAccount ? 'Closing...' : isClosed ? 'Account closed' : 'Close account'}
+          {isClosingAccount ? 'Cerrando...' : isClosed ? 'Cuenta cerrada' : 'Cerrar cuenta'}
         </button>
       </div>
     </section>
