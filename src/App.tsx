@@ -1,122 +1,154 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { AccountCreateForm } from './components/AccountCreateForm'
+import { AccountDetails } from './components/AccountDetails'
+import { AccountSearchForm } from './components/AccountSearchForm'
+import { FeedbackMessage } from './components/FeedbackMessage'
+import type { AccountResponse, AccountStatus, CreateAccountRequest } from './domain/account'
+import { ApiError, closeAccount, createAccount, getAccount, updateAccountStatus } from './lib/api'
 import './App.css'
 
+type PendingAction = 'create' | 'search' | 'status' | 'close' | null
+
+type Feedback = {
+  title: string
+  message: string
+  tone: 'info' | 'success' | 'error'
+} | null
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedAccount, setSelectedAccount] = useState<AccountResponse | null>(null)
+  const [pendingAction, setPendingAction] = useState<PendingAction>(null)
+  const [feedback, setFeedback] = useState<Feedback>(null)
+
+  async function handleCreateAccount(request: CreateAccountRequest) {
+    await runAccountAction('create', async () => {
+      const account = await createAccount(request)
+      setSelectedAccount(account)
+      setFeedback({
+        title: 'Account created',
+        message: `Created account #${account.id} for ${account.ownerName}.`,
+        tone: 'success',
+      })
+    })
+  }
+
+  async function handleSearchAccount(id: number) {
+    await runAccountAction('search', async () => {
+      const account = await getAccount(id)
+      setSelectedAccount(account)
+      setFeedback({
+        title: 'Account found',
+        message: `Loaded account #${account.id}.`,
+        tone: 'success',
+      })
+    })
+  }
+
+  async function handleUpdateStatus(status: AccountStatus) {
+    if (!selectedAccount) {
+      return
+    }
+
+    await runAccountAction('status', async () => {
+      const account = await updateAccountStatus(selectedAccount.id, status)
+      setSelectedAccount(account)
+      setFeedback({
+        title: 'Status updated',
+        message: `Account #${account.id} is now ${account.status}.`,
+        tone: 'success',
+      })
+    })
+  }
+
+  async function handleCloseAccount() {
+    if (!selectedAccount) {
+      return
+    }
+
+    await runAccountAction('close', async () => {
+      const account = await closeAccount(selectedAccount.id)
+      setSelectedAccount(account)
+      setFeedback({
+        title: 'Account closed',
+        message: `Account #${account.id} was closed and its balance is now 0.`,
+        tone: 'success',
+      })
+    })
+  }
+
+  async function runAccountAction(action: PendingAction, callback: () => Promise<void>) {
+    setPendingAction(action)
+    setFeedback(null)
+
+    try {
+      await callback()
+    } catch (error) {
+      setFeedback({
+        title: 'Request failed',
+        message: getErrorMessage(error),
+        tone: 'error',
+      })
+    } finally {
+      setPendingAction(null)
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <main className="app-shell">
+      <header className="hero-panel">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+          <p className="eyebrow">Fundamentos de DevOps U3A1</p>
+          <h1>BankAccounts frontend MVP</h1>
+          <p className="hero-copy">
+            Create, search, update, and close bank accounts through the verified
+            Spring Boot API.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <div className="api-pill">API: /api/v1/accounts</div>
+      </header>
 
-      <div className="ticks"></div>
+      {feedback ? (
+        <FeedbackMessage
+          title={feedback.title}
+          message={feedback.message}
+          tone={feedback.tone}
+        />
+      ) : null}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <section className="workspace-grid" aria-label="Account workflows">
+        <div className="form-stack">
+          <AccountCreateForm
+            isSubmitting={pendingAction === 'create'}
+            onCreateAccount={handleCreateAccount}
+          />
+          <AccountSearchForm
+            isSearching={pendingAction === 'search'}
+            onSearchAccount={handleSearchAccount}
+          />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <AccountDetails
+          account={selectedAccount}
+          isUpdatingStatus={pendingAction === 'status'}
+          isClosingAccount={pendingAction === 'close'}
+          onUpdateStatus={handleUpdateStatus}
+          onCloseAccount={handleCloseAccount}
+        />
+      </section>
+    </main>
   )
+}
+
+function getErrorMessage(error: unknown) {
+  if (error instanceof ApiError) {
+    return error.message
+  }
+
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  return 'Unexpected error. Check that the backend is running and reachable.'
 }
 
 export default App

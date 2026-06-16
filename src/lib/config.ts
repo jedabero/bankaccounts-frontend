@@ -1,8 +1,6 @@
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '')
-
-if (!apiBaseUrl) {
-  throw new Error('Missing VITE_API_BASE_URL environment variable')
-}
+const apiBaseUrl = (
+  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
+).replace(/\/$/, '')
 
 export const config = {
   apiBaseUrl,
