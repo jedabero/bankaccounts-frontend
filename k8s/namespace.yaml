@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bankaccounts
+  labels:
+    app.kubernetes.io/name: bankaccounts
+    app.kubernetes.io/part-of: bankaccounts-platform

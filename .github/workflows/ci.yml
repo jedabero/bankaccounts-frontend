@@ -34,6 +34,9 @@ jobs:
       - name: Run lint
         run: pnpm lint
 
+      - name: Run dependency audit
+        run: pnpm audit --audit-level high
+
       - name: Run production build
         run: pnpm build
         env:
