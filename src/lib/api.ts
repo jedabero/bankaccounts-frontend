@@ -5,8 +5,14 @@ import type {
   CreateAccountRequest,
 } from '../domain/account'
 import { config } from './config'
+import { createRequestId, logger } from './logger'
 
-const accountsUrl = `${config.apiBaseUrl}${config.accountsPath}`
+type RequestMetadata = {
+  method: string
+  path: string
+  requestId: string
+  durationMs: number
+}
 
 export class ApiError extends Error {
   status: number
@@ -22,12 +28,56 @@ export class ApiError extends Error {
   }
 }
 
-async function readJson<T>(response: Response): Promise<T> {
+async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const requestId = createRequestId()
+  const method = init.method ?? 'GET'
+  const startedAt = performance.now()
+
+  try {
+    const response = await fetch(`${config.apiBaseUrl}${path}`, {
+      ...init,
+      headers: {
+        ...init.headers,
+        'X-Request-Id': requestId,
+      },
+    })
+    const metadata = {
+      method,
+      path,
+      requestId,
+      durationMs: Math.round(performance.now() - startedAt),
+    }
+
+    return await readJson<T>(response, metadata)
+  } catch (error) {
+    if (!(error instanceof ApiError)) {
+      logger.error('api.request.failed', {
+        method,
+        path,
+        requestId,
+        durationMs: Math.round(performance.now() - startedAt),
+        error,
+      })
+    }
+    throw error
+  }
+}
+
+async function readJson<T>(response: Response, metadata: RequestMetadata): Promise<T> {
   const data = (await response.json()) as unknown
 
   if (!response.ok) {
+    logger.warn('api.request.rejected', {
+      ...metadata,
+      status: response.status,
+    })
     throw new ApiError(normalizeError(response, data))
   }
+
+  logger.info('api.request.succeeded', {
+    ...metadata,
+    status: response.status,
+  })
 
   return data as T
 }
@@ -63,42 +113,34 @@ function isApiErrorResponse(data: unknown): data is ApiErrorResponse {
 export async function createAccount(
   request: CreateAccountRequest,
 ): Promise<AccountResponse> {
-  const response = await fetch(accountsUrl, {
+  return requestJson<AccountResponse>(config.accountsPath, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(request),
   })
-
-  return readJson<AccountResponse>(response)
 }
 
 export async function getAccount(id: number): Promise<AccountResponse> {
-  const response = await fetch(`${accountsUrl}/${id}`)
-
-  return readJson<AccountResponse>(response)
+  return requestJson<AccountResponse>(`${config.accountsPath}/${id}`)
 }
 
 export async function updateAccountStatus(
   id: number,
   status: AccountStatus,
 ): Promise<AccountResponse> {
-  const response = await fetch(`${accountsUrl}/${id}/status`, {
+  return requestJson<AccountResponse>(`${config.accountsPath}/${id}/status`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ status }),
   })
-
-  return readJson<AccountResponse>(response)
 }
 
 export async function closeAccount(id: number): Promise<AccountResponse> {
-  const response = await fetch(`${accountsUrl}/${id}`, {
+  return requestJson<AccountResponse>(`${config.accountsPath}/${id}`, {
     method: 'DELETE',
   })
-
-  return readJson<AccountResponse>(response)
 }

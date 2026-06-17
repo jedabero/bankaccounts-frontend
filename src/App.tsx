@@ -5,6 +5,7 @@ import { AccountSearchForm } from './components/AccountSearchForm'
 import { FeedbackMessage } from './components/FeedbackMessage'
 import type { AccountResponse, AccountStatus, CreateAccountRequest } from './domain/account'
 import { ApiError, closeAccount, createAccount, getAccount, updateAccountStatus } from './lib/api'
+import { logger } from './lib/logger'
 import './App.css'
 
 type PendingAction = 'create' | 'search' | 'status' | 'close' | null
@@ -23,6 +24,7 @@ function App() {
   async function handleCreateAccount(request: CreateAccountRequest) {
     await runAccountAction('create', async () => {
       const account = await createAccount(request)
+      logger.info('account.create.succeeded', { accountId: account.id, status: account.status })
       setSelectedAccount(account)
       setFeedback({
         title: 'Account created',
@@ -35,6 +37,7 @@ function App() {
   async function handleSearchAccount(id: number) {
     await runAccountAction('search', async () => {
       const account = await getAccount(id)
+      logger.info('account.search.succeeded', { accountId: account.id, status: account.status })
       setSelectedAccount(account)
       setFeedback({
         title: 'Account found',
@@ -51,6 +54,10 @@ function App() {
 
     await runAccountAction('status', async () => {
       const account = await updateAccountStatus(selectedAccount.id, status)
+      logger.info('account.status_update.succeeded', {
+        accountId: account.id,
+        status: account.status,
+      })
       setSelectedAccount(account)
       setFeedback({
         title: 'Status updated',
@@ -67,6 +74,7 @@ function App() {
 
     await runAccountAction('close', async () => {
       const account = await closeAccount(selectedAccount.id)
+      logger.info('account.close.succeeded', { accountId: account.id, status: account.status })
       setSelectedAccount(account)
       setFeedback({
         title: 'Account closed',
@@ -80,9 +88,14 @@ function App() {
     setPendingAction(action)
     setFeedback(null)
 
+    if (action) {
+      logger.info(`${getActionEventName(action)}.started`)
+    }
+
     try {
       await callback()
     } catch (error) {
+      logger.error(`${getActionEventName(action)}.failed`, { error })
       setFeedback({
         title: 'Request failed',
         message: getErrorMessage(error),
@@ -143,6 +156,14 @@ function App() {
       </section>
     </main>
   )
+}
+
+function getActionEventName(action: PendingAction) {
+  if (action === 'status') {
+    return 'account.status_update'
+  }
+
+  return `account.${action ?? 'unknown'}`
 }
 
 function getErrorMessage(error: unknown) {

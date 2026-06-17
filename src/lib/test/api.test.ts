@@ -30,6 +30,9 @@ function mockFetch(body: unknown, ok = true, status = 200) {
 
 beforeEach(() => {
   vi.stubGlobal('fetch', mockFetch(mockAccount))
+  vi.spyOn(console, 'info').mockImplementation(() => undefined)
+  vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+  vi.spyOn(console, 'error').mockImplementation(() => undefined)
 })
 
 afterEach(() => {
@@ -58,7 +61,13 @@ describe('createAccount', () => {
     expect(result).toEqual(mockAccount)
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/api/v1/accounts'),
-      expect.objectContaining({ method: 'POST' }),
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({
+          'Content-Type': 'application/json',
+          'X-Request-Id': expect.any(String),
+        }),
+      }),
     )
   })
 
@@ -79,7 +88,14 @@ describe('getAccount', () => {
     vi.stubGlobal('fetch', mockFetch(mockAccount))
     const result = await getAccount(1)
     expect(result).toEqual(mockAccount)
-    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/api/v1/accounts/1'))
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/api/v1/accounts/1'),
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          'X-Request-Id': expect.any(String),
+        }),
+      }),
+    )
   })
 
   it('throws ApiError when not found', async () => {
@@ -97,7 +113,13 @@ describe('updateAccountStatus', () => {
     expect(result.status).toBe('INACTIVE')
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/api/v1/accounts/1/status'),
-      expect.objectContaining({ method: 'PATCH' }),
+      expect.objectContaining({
+        method: 'PATCH',
+        headers: expect.objectContaining({
+          'Content-Type': 'application/json',
+          'X-Request-Id': expect.any(String),
+        }),
+      }),
     )
   })
 
@@ -116,7 +138,12 @@ describe('closeAccount', () => {
     expect(result.status).toBe('CLOSED')
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/api/v1/accounts/1'),
-      expect.objectContaining({ method: 'DELETE' }),
+      expect.objectContaining({
+        method: 'DELETE',
+        headers: expect.objectContaining({
+          'X-Request-Id': expect.any(String),
+        }),
+      }),
     )
   })
 

@@ -31,6 +31,15 @@ vi.mock('../lib/api', () => ({
   closeAccount: vi.fn(),
 }))
 
+vi.mock('../lib/logger', () => ({
+  logger: {
+    info: vi.fn(),
+    warn: vi.fn(),
+    error: vi.fn(),
+    debug: vi.fn(),
+  },
+}))
+
 import { createAccount, getAccount, updateAccountStatus, closeAccount } from '../lib/api'
 
 beforeEach(() => {
@@ -68,7 +77,12 @@ describe('App', () => {
   it('shows error feedback when createAccount fails with ApiError', async () => {
     const { ApiError } = await import('../lib/api')
     vi.mocked(createAccount).mockRejectedValue(
-      new ApiError({ message: 'Bad request', status: 400, error: 'Bad Request' }),
+      new ApiError({
+        timestamp: '2024-01-01T00:00:00Z',
+        message: 'Bad request',
+        status: 400,
+        error: 'Bad Request',
+      }),
     )
     render(<App />)
     await userEvent.type(screen.getByLabelText(/nombre del titular/i), 'Ada')

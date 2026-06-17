@@ -32,12 +32,12 @@ http://localhost:8080/api/v1/accounts
 
 Endpoints verificados del backend:
 
-| Método | Ruta | Propósito |
-| --- | --- | --- |
-| `POST` | `/api/v1/accounts` | Crear cuenta. |
-| `GET` | `/api/v1/accounts/{id}` | Consultar cuenta por id. |
-| `PATCH` | `/api/v1/accounts/{id}/status` | Actualizar estado de cuenta. |
-| `DELETE` | `/api/v1/accounts/{id}` | Cerrar cuenta. |
+| Método   | Ruta                           | Propósito                    |
+| -------- | ------------------------------ | ---------------------------- |
+| `POST`   | `/api/v1/accounts`             | Crear cuenta.                |
+| `GET`    | `/api/v1/accounts/{id}`        | Consultar cuenta por id.     |
+| `PATCH`  | `/api/v1/accounts/{id}/status` | Actualizar estado de cuenta. |
+| `DELETE` | `/api/v1/accounts/{id}`        | Cerrar cuenta.               |
 
 Valores de estado de cuenta:
 
@@ -141,7 +141,6 @@ http://localhost:8081/health
 Usa el archivo `../docker-compose.yml` del workspace para ejecutar PostgreSQL, el backend Spring Boot y el frontend juntos para pruebas locales de integración:
 
 ```bash
-cd ~/projects/fdevops
 docker compose up --build
 ```
 
@@ -158,14 +157,12 @@ La construcción específica para Compose usa `nginx.compose.conf` y compila Vit
 Detener el stack:
 
 ```bash
-cd ~/projects/fdevops
 docker compose down
 ```
 
 Eliminar el volumen de prueba de PostgreSQL:
 
 ```bash
-cd ~/projects/fdevops
 docker compose down -v
 ```
 
