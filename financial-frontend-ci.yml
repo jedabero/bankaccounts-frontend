@@ -14,11 +14,10 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  PNPM_VERSION: '10.13.1'
-  NODE_VERSION: '20.x'
+  PNPM_VERSION: "10.13.1"
+  NODE_VERSION: "24.x"
 
 stages:
-
   - stage: Build
     displayName: Install, Lint & Test
     jobs:
@@ -57,7 +56,7 @@ stages:
             condition: always()
             inputs:
               testResultsFormat: JUnit
-              testResultsFiles: '**/test-results/**/*.xml'
+              testResultsFiles: "**/test-results/**/*.xml"
               failTaskOnFailedTests: true
 
           - task: PublishCodeCoverageResults@2
@@ -125,4 +124,3 @@ stages:
             env:
               SNYK_TOKEN: $(SNYK_TOKEN)
             continueOnError: true
-

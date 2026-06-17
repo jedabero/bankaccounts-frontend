@@ -18,4 +18,10 @@ describe('config', () => {
   it('defaults to localhost when env var is not set', () => {
     expect(config.apiBaseUrl).toBe('http://localhost:8080')
   })
+
+  it('has logging defaults', () => {
+    expect(config.logLevel).toBe('info')
+    expect(config.appEnvironment).toBe('local')
+    expect(config.appVersion).toBe('0.0.0')
+  })
 })
