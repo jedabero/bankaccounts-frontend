@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "sonar": "dotenv -e .env -- node sonar.js"
+    "sonar": "dotenv -e .env -- node sonar.js",
+    "snyk:test": "dotenv -e .env -- snyk test",
+    "snyk:monitor": "dotenv -e .env -- snyk monitor",
+    "snyk:code": "dotenv -e .env -- snyk code test"
   },
   "dependencies": {
     "react": "^19.2.6",
